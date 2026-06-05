@@ -1,0 +1,443 @@
+{
+  "menu_raiz": {
+    "text": {
+      "es": "Selecciona el componente a diagnosticar en playa:",
+      "en": "Select the component to diagnose on the beach:"
+    },
+    "buttons": [
+      {
+        "text": {
+          "es": "Foil Kites",
+          "en": "Foil Kites"
+        },
+        "callback_data": "menu_foil"
+      },
+      {
+        "text": {
+          "es": "LEI Kites",
+          "en": "LEI Kites"
+        },
+        "callback_data": "menu_lei"
+      },
+      {
+        "text": {
+          "es": "Barras de Control",
+          "en": "Control Bars"
+        },
+        "callback_data": "menu_bar"
+      },
+      {
+        "text": {
+          "es": "Idioma / Language",
+          "en": "Language / Idioma"
+        },
+        "callback_data": "menu_lang"
+      }
+    ],
+    "meta": {
+      "severity": "info",
+      "category": "root",
+      "tags": ["inicio"]
+    }
+  },
+  "menu_language": {
+    "text": {
+      "es": "Selecciona idioma del bot:",
+      "en": "Select bot language:"
+    },
+    "buttons": [
+      {
+        "text": {
+          "es": "Espanol",
+          "en": "Spanish"
+        },
+        "callback_data": "set_lang_es"
+      },
+      {
+        "text": {
+          "es": "Ingles",
+          "en": "English"
+        },
+        "callback_data": "set_lang_en"
+      },
+      {
+        "text": {
+          "es": "Volver",
+          "en": "Back"
+        },
+        "callback_data": "menu_raiz"
+      }
+    ],
+    "meta": {
+      "severity": "info",
+      "category": "settings",
+      "tags": ["language", "i18n"]
+    }
+  },
+  "menu_foil": {
+    "text": {
+      "es": "Diagnostico Foil Kites: elige el sintoma principal.",
+      "en": "Foil Kites diagnostics: choose the main symptom."
+    },
+    "buttons": [
+      {
+        "text": {
+          "es": "Backstall (cae hacia atras)",
+          "en": "Backstall (falls backward)"
+        },
+        "callback_data": "foil_backstall"
+      },
+      {
+        "text": {
+          "es": "Frontstall (colapso frontal)",
+          "en": "Frontstall (frontal collapse)"
+        },
+        "callback_data": "foil_frontstall"
+      },
+      {
+        "text": {
+          "es": "Giro lento / respuesta baja",
+          "en": "Slow turn / low response"
+        },
+        "callback_data": "foil_slowturn"
+      },
+      {
+        "text": {
+          "es": "Volver",
+          "en": "Back"
+        },
+        "callback_data": "menu_raiz"
+      }
+    ],
+    "meta": {
+      "severity": "warning",
+      "category": "foil",
+      "tags": ["bridle", "mixer", "trim"]
+    }
+  },
+  "foil_backstall": {
+    "text": {
+      "es": "DIAGNOSTICO: BACKSTALL\\n\\nCausa tecnica real:\\n- Traseras cortas respecto a delanteras o linea Z encogida.\\n- Al aumentar angulo de ataque, el flujo se separa en borde de fuga y el ala retrocede.\\n\\nAccion rapida en playa:\\n1) Tira depower al maximo.\\n2) Alarga traseras en nudos bajo flotadores.\\n\\nMantenimiento recomendado:\\n- Mixer Test con A como referencia fija.\\n- Reajusta B y C.\\n- Si Z esta corta, libera ajuste para retrasar freno.",
+      "en": "DIAGNOSIS: BACKSTALL\\n\\nReal technical cause:\\n- Rear lines too short vs front lines, or Z line shrinkage.\\n- With higher angle of attack, airflow separates at trailing edge and the kite drifts backward.\\n\\nQuick beach fix:\\n1) Pull depower to maximum.\\n2) Lengthen rear lines using knots under bar floats.\\n\\nRecommended maintenance:\\n- Perform Mixer Test with A as fixed reference.\\n- Re-align B and C.\\n- If Z is short, release mixer adjustment to delay brake input."
+    },
+    "buttons": [
+      {
+        "text": {
+          "es": "Volver",
+          "en": "Back"
+        },
+        "callback_data": "menu_foil"
+      },
+      {
+        "text": {
+          "es": "Inicio",
+          "en": "Home"
+        },
+        "callback_data": "menu_raiz"
+      }
+    ],
+    "meta": {
+      "severity": "critical",
+      "category": "foil",
+      "tags": ["backstall", "z-line", "mixer-test"]
+    }
+  },
+  "foil_frontstall": {
+    "text": {
+      "es": "DIAGNOSTICO: FRONTSTALL (HINDENBURG)\\n\\nCausa tecnica real:\\n- Delanteras muy cortas o perfil frontal demasiado plano.\\n- Se pierde sustentacion en borde de ventana y el ala cae de frente.\\n\\nCorreccion en campo:\\n1) Retrasa un punto traseras para mantener tension minima de soporte.\\n2) En Mixer Test, aumenta camber para estabilidad en rachas.",
+      "en": "DIAGNOSIS: FRONTSTALL (HINDENBURG)\\n\\nReal technical cause:\\n- Front lines too short or leading profile too flat.\\n- Lift is lost at the edge of the wind window and the kite drops forward.\\n\\nField correction:\\n1) Move rear lines one point back to keep minimal structural tension.\\n2) During Mixer Test, increase camber for better gust stability."
+    },
+    "buttons": [
+      {
+        "text": {
+          "es": "Volver",
+          "en": "Back"
+        },
+        "callback_data": "menu_foil"
+      },
+      {
+        "text": {
+          "es": "Inicio",
+          "en": "Home"
+        },
+        "callback_data": "menu_raiz"
+      }
+    ],
+    "meta": {
+      "severity": "critical",
+      "category": "foil",
+      "tags": ["frontstall", "camber", "stability"]
+    }
+  },
+  "foil_slowturn": {
+    "text": {
+      "es": "DIAGNOSTICO: GIRO LENTO\\n\\nCausa tecnica real:\\n- Destenado de Z o estiramiento de traseras.\\n- Posible encogimiento de bridas A/B por carga acumulada.\\n\\nAccion:\\n1) Verifica simetria de bridas principales.\\n2) Acorta de forma controlada pigtails traseros.\\n3) Repite test con ambas puntas del ala para confirmar respuesta pareja.",
+      "en": "DIAGNOSIS: SLOW TURNING\\n\\nReal technical cause:\\n- Slack Z line or rear line stretch.\\n- Possible A/B bridle shrinkage from long-term load.\\n\\nAction:\\n1) Check symmetry of main bridles.\\n2) Apply controlled shortening on rear steering pigtails.\\n3) Re-test both kite tips to confirm balanced turning response."
+    },
+    "buttons": [
+      {
+        "text": {
+          "es": "Volver",
+          "en": "Back"
+        },
+        "callback_data": "menu_foil"
+      },
+      {
+        "text": {
+          "es": "Inicio",
+          "en": "Home"
+        },
+        "callback_data": "menu_raiz"
+      }
+    ],
+    "meta": {
+      "severity": "warning",
+      "category": "foil",
+      "tags": ["turn-rate", "pigtails", "symmetry"]
+    }
+  },
+  "menu_lei": {
+    "text": {
+      "es": "Diagnostico LEI: selecciona el ajuste a revisar.",
+      "en": "LEI diagnostics: select the adjustment to review."
+    },
+    "buttons": [
+      {
+        "text": {
+          "es": "Giro y presion de barra",
+          "en": "Turning speed and bar pressure"
+        },
+        "callback_data": "lei_turn_bar"
+      },
+      {
+        "text": {
+          "es": "Potencia base por viento",
+          "en": "Base power by wind range"
+        },
+        "callback_data": "lei_power_wind"
+      },
+      {
+        "text": {
+          "es": "Volver",
+          "en": "Back"
+        },
+        "callback_data": "menu_raiz"
+      }
+    ],
+    "meta": {
+      "severity": "info",
+      "category": "lei",
+      "tags": ["pigtails", "trim"]
+    }
+  },
+  "lei_turn_bar": {
+    "text": {
+      "es": "AJUSTE LEI: GIRO Y PRESION\\n\\nGiro rapido / presion ligera:\\n- Conecta traseras al pigtail mas cercano al extremo de ala.\\n\\nGiro lento / freestyle (presion pesada):\\n- Conecta traseras al pigtail mas alejado del borde de fuga.\\n- Aumenta feedback para navegar unhooked.",
+      "en": "LEI SETUP: TURNING AND BAR PRESSURE\\n\\nFast turning / light pressure:\\n- Connect rear lines to the pigtail nearest the kite tip.\\n\\nSlow turning / freestyle (heavier pressure):\\n- Connect rear lines to the pigtail farther from trailing edge.\\n- Increases feedback for unhooked riding."
+    },
+    "buttons": [
+      {
+        "text": {
+          "es": "Volver",
+          "en": "Back"
+        },
+        "callback_data": "menu_lei"
+      },
+      {
+        "text": {
+          "es": "Inicio",
+          "en": "Home"
+        },
+        "callback_data": "menu_raiz"
+      }
+    ],
+    "meta": {
+      "severity": "info",
+      "category": "lei",
+      "tags": ["bar-pressure", "freestyle", "turn-speed"]
+    }
+  },
+  "lei_power_wind": {
+    "text": {
+      "es": "AJUSTE LEI: POTENCIA BASE\\n\\nPoco viento:\\n- Traseras en nodo mas cercano a cometa para subir angulo de ataque base.\\n- Vigila backstall si la barra queda pesada.\\n\\nViento fuerte y racheado:\\n- Delanteras en nodo mas corto.\\n- Traseras en nodo mas largo.\\n- Objetivo: angulo de ataque minimo de seguridad.",
+      "en": "LEI SETUP: BASE POWER\\n\\nLight wind:\\n- Put rear lines on knot closest to kite to increase base angle of attack.\\n- Watch for backstall if bar gets heavy.\\n\\nStrong and gusty wind:\\n- Front lines on shortest knot.\\n- Rear lines on longest knot.\\n- Goal: minimum safe angle of attack."
+    },
+    "buttons": [
+      {
+        "text": {
+          "es": "Volver",
+          "en": "Back"
+        },
+        "callback_data": "menu_lei"
+      },
+      {
+        "text": {
+          "es": "Inicio",
+          "en": "Home"
+        },
+        "callback_data": "menu_raiz"
+      }
+    ],
+    "meta": {
+      "severity": "warning",
+      "category": "lei",
+      "tags": ["low-wind", "high-wind", "angle-of-attack"]
+    }
+  },
+  "menu_bar": {
+    "text": {
+      "es": "Barras de Control: elige el test o ajuste.",
+      "en": "Control Bars: choose the test or adjustment."
+    },
+    "buttons": [
+      {
+        "text": {
+          "es": "Test de lineas a cero",
+          "en": "Zero line length test"
+        },
+        "callback_data": "bar_zero_test"
+      },
+      {
+        "text": {
+          "es": "Geometria V baja vs V alta",
+          "en": "Low V vs High V geometry"
+        },
+        "callback_data": "bar_v_geometry"
+      },
+      {
+        "text": {
+          "es": "Recorrido de depower",
+          "en": "Depower throw setup"
+        },
+        "callback_data": "bar_depower_range"
+      },
+      {
+        "text": {
+          "es": "Volver",
+          "en": "Back"
+        },
+        "callback_data": "menu_raiz"
+      }
+    ],
+    "meta": {
+      "severity": "warning",
+      "category": "bar",
+      "tags": ["line-test", "geometry", "depower"]
+    }
+  },
+  "bar_zero_test": {
+    "text": {
+      "es": "TEST A CERO (4 o 5 lineas)\\n\\nSecuencia:\\n1) Ancla lineas a punto fijo.\\n2) Camina atras y aplica tension constante.\\n3) Depower totalmente liberado.\\n4) Barra al tope inferior (chicken loop).\\n\\nEvaluacion:\\n- Todas iguales: correcto.\\n- Traseras largas: baja reactividad; corrige nudos bajo flotadores.\\n- Delanteras largas: induce backstall; compensa con estirado de traseras o pigtails de compensacion.",
+      "en": "ZERO TEST (4 or 5 lines)\\n\\nSequence:\\n1) Anchor lines to a fixed point.\\n2) Walk back and apply constant tension.\\n3) Depower fully released (full power setting).\\n4) Move bar to lower stop (touching chicken loop).\\n\\nEvaluation:\\n- All equal: correct.\\n- Rear lines long: low response; adjust knots under bar floats.\\n- Front lines long: can induce backstall; compensate by stretching rears or adding front pigtail extenders."
+    },
+    "buttons": [
+      {
+        "text": {
+          "es": "Volver",
+          "en": "Back"
+        },
+        "callback_data": "menu_bar"
+      },
+      {
+        "text": {
+          "es": "Inicio",
+          "en": "Home"
+        },
+        "callback_data": "menu_raiz"
+      }
+    ],
+    "meta": {
+      "severity": "critical",
+      "category": "bar",
+      "tags": ["equal-lines", "trim-balance"]
+    }
+  },
+  "bar_v_geometry": {
+    "text": {
+      "es": "GEOMETRIA DE POTENCIA\\n\\nLow V:\\n- Split frontal cerca del depower.\\n- Sensacion directa y depower mas activo.\\n\\nHigh V:\\n- Split frontal alto (aprox 4 a 6 m).\\n- Mayor soporte estructural en viento fuerte.\\n\\nCaso critico:\\nSi usas barra Low V en cometa disenada para High V, entra a la alerta tecnica.",
+      "en": "POWER LINE GEOMETRY\\n\\nLow V:\\n- Front line split near depower line.\\n- Direct bar feel and active depower range.\\n\\nHigh V:\\n- Front lines remain joined and split high (about 4 to 6 m).\\n- Better structural support in strong wind.\\n\\nCritical case:\\nIf you use a Low V bar on a kite designed for High V, open the technical alert."
+    },
+    "buttons": [
+      {
+        "text": {
+          "es": "Ver alerta de incompatibilidad",
+          "en": "View incompatibility alert"
+        },
+        "callback_data": "bar_v_alert"
+      },
+      {
+        "text": {
+          "es": "Volver",
+          "en": "Back"
+        },
+        "callback_data": "menu_bar"
+      },
+      {
+        "text": {
+          "es": "Inicio",
+          "en": "Home"
+        },
+        "callback_data": "menu_raiz"
+      }
+    ],
+    "meta": {
+      "severity": "warning",
+      "category": "bar",
+      "tags": ["low-v", "high-v", "split-point"]
+    }
+  },
+  "bar_v_alert": {
+    "text": {
+      "es": "AVISO CRITICO\\n\\nEl uso de V baja en una cometa configurada para V alta puede causar:\\n- Cierre involuntario de wingtips.\\n- Inestabilidad en rafagas.\\n- Menor reactividad del despotenciador.\\n\\nAccion recomendada:\\nInstala un hub distribuidor High V compatible con tu ala.",
+      "en": "CRITICAL WARNING\\n\\nUsing Low V on a kite configured for High V may cause:\\n- Involuntary wingtip collapse.\\n- Instability in gusts.\\n- Reduced depower responsiveness.\\n\\nRecommended action:\\nInstall a compatible High V splitter hub on your front lines."
+    },
+    "buttons": [
+      {
+        "text": {
+          "es": "Volver",
+          "en": "Back"
+        },
+        "callback_data": "bar_v_geometry"
+      },
+      {
+        "text": {
+          "es": "Inicio",
+          "en": "Home"
+        },
+        "callback_data": "menu_raiz"
+      }
+    ],
+    "meta": {
+      "severity": "critical",
+      "category": "bar",
+      "tags": ["incompatibility", "wingtips", "safety"]
+    }
+  },
+  "bar_depower_range": {
+    "text": {
+      "es": "RECORRIDO DE DEPOWER\\n\\nObjetivo tecnico:\\n- Al soltar barra, el ala debe perder potencia real.\\n- Debes poder alcanzar barra y trim sin forzar hombros.\\n\\nAjuste recomendado:\\n1) Simula navegacion en arena con arnes puesto.\\n2) Comprueba alcance al mando de depower.\\n3) Acorta o alarga cabo para equilibrio entre seguridad y ergonomia.",
+      "en": "DEPOWER THROW SETUP\\n\\nTechnical objective:\\n- When releasing the bar, the kite must effectively dump power.\\n- You should still reach bar and trim without shoulder overextension.\\n\\nRecommended setup:\\n1) Simulate riding stance on sand with harness on.\\n2) Verify reach to depower control.\\n3) Shorten or lengthen depower line to balance safety and ergonomics."
+    },
+    "buttons": [
+      {
+        "text": {
+          "es": "Volver",
+          "en": "Back"
+        },
+        "callback_data": "menu_bar"
+      },
+      {
+        "text": {
+          "es": "Inicio",
+          "en": "Home"
+        },
+        "callback_data": "menu_raiz"
+      }
+    ],
+    "meta": {
+      "severity": "info",
+      "category": "bar",
+      "tags": ["ergonomics", "safety", "reach"]
+    }
+  }
+}

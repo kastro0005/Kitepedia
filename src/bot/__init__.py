@@ -1,0 +1,1 @@
+"""Kitepedia bot package."""
